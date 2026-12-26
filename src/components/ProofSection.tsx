@@ -97,7 +97,7 @@ const PROJECTS: ProjectItem[] = [
     category: 'apps',
     sector: 'Charity · AI LMS',
     status: 'Live · Web App',
-    title: 'NewLife Course (COP UK)',
+    title: 'NewLife Course',
     summary:
       'AI-enabled internal learning management system built for a national charity — delivering structured multi-module courses, AI study support, and real-time learner progress tracking.',
     tags: ['AI Study Assistant', 'Multi-Module LMS', 'Progress Tracking'],
@@ -188,11 +188,11 @@ const PROJECTS: ProjectItem[] = [
     ),
   },
   {
-    id: 'copuk-register',
+    id: 'asset-register',
     category: 'apps',
     sector: 'Operations · Enterprise App',
     status: 'Live · Private Client System',
-    title: 'COP UK Asset Register',
+    title: 'Asset & Property Register',
     summary:
       'Centralized asset and property registration platform replacing scattered spreadsheets with role-based admin dashboards, document storage, and audit-ready reporting.',
     tags: ['Asset & Property DB', 'Role-Based Access', 'Audit Dashboards'],
