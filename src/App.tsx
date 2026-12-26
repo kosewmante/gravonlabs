@@ -4,6 +4,7 @@ import { Home } from './pages/Home';
 import { AboutUs } from './pages/AboutUs';
 import { Workshop } from './pages/Workshop';
 import { Resources } from './pages/Resources';
+import { NotFound } from './pages/NotFound';
 import { Footer } from './components/Footer';
 import { BrandLogo } from './components/BrandLogo';
 import './index.css';
