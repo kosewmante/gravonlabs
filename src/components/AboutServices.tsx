@@ -1,17 +1,15 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 
-// The real, specific capability list — kept as-is, restyled.
 const SERVICES = [
-  'AI chatbots & assistants',
-  'AI automation & training',
-  'Corporate learning platforms',
-  'IoT-connected dashboards',
-  'Live fraud-detection models',
-  'Banking credit-risk modelling',
-  'Banking scorecard development',
-  'Web & mobile apps',
-  'Custom internal applications',
+  'App Development (Web, Mobile & Internal Tools)',
+  'Process Automation & Data Pipelines',
+  'AI Training & Executive Workshops',
+  'AI Agents & Agentic Workflows',
+  'AI Chatbots & Knowledge Assistants (RAG)',
+  'Corporate Learning Platforms',
+  'Live Fraud-Detection Models',
+  'Banking Credit-Risk & Scorecard Modelling',
 ];
 
 const EASE: [number, number, number, number] = [0.2, 0, 0, 1];

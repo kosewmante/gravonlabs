@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Hexagon } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 const YEAR = new Date().getFullYear();
 
@@ -10,11 +10,10 @@ export const Footer = () => {
         <div className="footer-top">
           <div className="footer-brand">
             <div className="footer-brand-title">
-              <Hexagon size={22} color="var(--color-accent-on-ink)" />
-              GravonLabs
+              <BrandLogo variant="dark" size="sm" />
             </div>
             <p className="footer-blurb">
-              Software, data, and AI for teams that can&rsquo;t afford to get it wrong.
+              AI first thinking — building and automating workflows with AI.
             </p>
           </div>
 
@@ -22,9 +21,11 @@ export const Footer = () => {
             <div className="footer-col">
               <h5>Explore</h5>
               <ul>
-                <li><a href="/#capabilities">Capabilities</a></li>
+                <li><a href="/#services">Services</a></li>
                 <li><a href="/#work">Selected work</a></li>
                 <li><a href="/#approach">How we work</a></li>
+                <li><Link to="/resources">Free Resources</Link></li>
+                <li><Link to="/workshop">Free Workshop</Link></li>
                 <li><Link to="/about">About</Link></li>
               </ul>
             </div>
@@ -33,6 +34,24 @@ export const Footer = () => {
               <ul>
                 <li><a href="/#contact">Book a call</a></li>
                 <li><a href="mailto:info@gravonlabs.com">info@gravonlabs.com</a></li>
+                <li>
+                  <a
+                    href="https://www.youtube.com/@gravonlabs"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    YouTube (@gravonlabs)
+                  </a>
+                </li>
+                <li>
+                  <a
+                    href="https://www.linkedin.com/in/kwadwomante/"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    LinkedIn
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
@@ -40,7 +59,7 @@ export const Footer = () => {
 
         <div className="footer-bottom">
           <span>© {YEAR} GravonLabs. All rights reserved.</span>
-          <span className="mono">Software · Data · AI</span>
+          <span className="mono">App Development · Process Automation · AI Training · AI Agents</span>
         </div>
       </div>
     </footer>

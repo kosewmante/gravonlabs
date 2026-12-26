@@ -2,16 +2,16 @@ import { motion } from 'framer-motion';
 
 const AUDIENCES = [
   {
-    title: 'Banks & financial institutions',
-    desc: 'Fraud, AML, credit risk, and scorecards that stand up to auditors and risk committees.',
+    title: 'Founders & growing businesses',
+    desc: 'AI agents, workflow automation, and custom apps that multiply what a lean team can deliver every week.',
   },
   {
-    title: 'Enterprises',
-    desc: 'Custom software, data platforms, and AI automation for teams that can’t afford downtime or guesswork.',
+    title: 'Operations & enterprise teams',
+    desc: 'Practical AI training and production process automation that remove manual bottlenecks without risking downtime.',
   },
   {
-    title: 'Fintechs & scale-ups',
-    desc: 'Senior data and engineering muscle to ship the risk and AI features you can’t yet hire for.',
+    title: 'Banks & regulated industries',
+    desc: 'Fraud detection, credit-risk modelling, and compliant AI systems engineered to satisfy auditors and risk committees.',
   },
 ];
 
@@ -25,9 +25,9 @@ export const WhoWeHelp = () => {
           <div>
             <div className="eyebrow">Who we help</div>
             <p className="who-lede">
-              We start where the standard is highest — <strong>regulated finance</strong> — then
-              bring that same rigor to everyone else. If a model has to satisfy a bank&rsquo;s risk
-              committee, your problem is well within reach.
+              We bring 20+ years of <strong>banking and pharma rigor</strong> to modern AI —
+              helping ambitious teams move fast with automation and agents they can actually trust
+              in production.
             </p>
           </div>
 

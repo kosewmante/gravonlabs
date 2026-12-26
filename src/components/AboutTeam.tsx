@@ -55,7 +55,7 @@ export const AboutTeam = () => {
                 <div className="team-role">{m.role}</div>
                 <div className="team-name">{m.name}</div>
               </div>
-              <p className="team-bio is-placeholder">{m.bio}</p>
+              <p className="team-bio">{m.bio}</p>
             </motion.div>
           ))}
         </div>

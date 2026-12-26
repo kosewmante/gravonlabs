@@ -4,9 +4,9 @@ import { AboutTeam } from '../components/AboutTeam';
 import { ContactSection } from '../components/ContactSection';
 
 const POINTS = [
-  'Senior engineers & data scientists — no juniors learning on your problem',
-  'Deep roots in regulated finance: fraud, credit risk, scorecards',
-  'We ship to production, then hand it over — not slideware',
+  'AI-first engineering — apps, process automation, training, and autonomous agents',
+  '20+ years of regulated enterprise rigor across banking, pharma, and public sector',
+  'We ship to production, then train your team to own it — not slideware',
 ];
 
 export const AboutUs = () => {
@@ -16,15 +16,15 @@ export const AboutUs = () => {
         <div className="container">
           <div className="about-hero-grid">
             <div>
-              <div className="eyebrow">About GravonLabs</div>
+              <div className="eyebrow">About GravonLabs · AI first thinking</div>
               <h1 style={{ fontSize: 'clamp(2.2rem, 5vw, 3.6rem)', letterSpacing: '-0.03em' }}>
-                The team you call when the model has to be right.
+                Practical AI workflows, built with enterprise rigor.
               </h1>
               <p className="about-lead">
-                GravonLabs is a software, data, and AI studio. We build the systems where a wrong
-                answer is expensive — fraud detection, credit-risk scorecards, AI automation, and
-                the custom software around them — and we bring the rigor of regulated finance to
-                every client, whatever the industry.
+                GravonLabs is an AI-first software and automation studio. We build custom apps,
+                automate repetitive processes, train teams, and deploy reliable AI agents —
+                bringing two decades of high-stakes banking and pharma discipline to every system
+                we ship.
               </p>
               <ul className="about-points">
                 {POINTS.map((p) => (

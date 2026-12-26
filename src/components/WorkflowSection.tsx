@@ -3,18 +3,18 @@ import { motion } from 'framer-motion';
 const STEPS = [
   {
     num: '01',
-    title: 'Scope with the people who own the problem',
-    desc: 'We start with your team, your data, and the decision that has to get better — not a generic discovery deck.',
+    title: 'Scope around real bottlenecks',
+    desc: 'We start with your team, your tools, and the workflow slowing you down — not a generic AI hype deck.',
   },
   {
     num: '02',
-    title: 'Build it explainable and audit-ready',
-    desc: 'Models ship with reason codes and documentation. Software ships with tests. Nothing is a black box you can’t defend.',
+    title: 'Build it reliable and audit-ready',
+    desc: 'Apps, automations, and AI agents ship with guardrails, tests, and clear documentation. Nothing is a fragile black box.',
   },
   {
     num: '03',
-    title: 'Ship, monitor, and hand over',
-    desc: 'We deploy to production, put monitoring around it, and train your team to run it — so you’re not dependent on us forever.',
+    title: 'Ship, train, and hand over',
+    desc: 'We deploy to production, set up monitoring, and train your team to run it — so you stay in control, not locked in.',
   },
 ];
 

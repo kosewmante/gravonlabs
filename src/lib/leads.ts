@@ -1,0 +1,137 @@
+const DEFAULT_BOOKING_URL = 'https://cal.com/gravonlabs/30min';
+
+export const SITE_LINKS = {
+  email: 'info@gravonlabs.com',
+  youtube: 'https://www.youtube.com/@gravonlabs',
+  linkedin: 'https://www.linkedin.com/in/kwadwomante/',
+  bookingUrl:
+    (import.meta.env.VITE_BOOKING_URL as string | undefined)?.trim() ||
+    DEFAULT_BOOKING_URL,
+};
+
+const DEFAULT_KIT_FORM_URL = 'https://app.kit.com/forms/10385305/subscriptions';
+const DEFAULT_CONTACT_FORM_URL = 'https://formspree.io/f/xoewynkv';
+
+const ENDPOINTS = {
+  lead:
+    (import.meta.env.VITE_LEAD_ENDPOINT as string | undefined)?.trim() ||
+    DEFAULT_KIT_FORM_URL,
+  workshop:
+    (import.meta.env.VITE_WORKSHOP_ENDPOINT as string | undefined)?.trim() ||
+    (import.meta.env.VITE_LEAD_ENDPOINT as string | undefined)?.trim() ||
+    DEFAULT_KIT_FORM_URL,
+  contact:
+    (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() ||
+    DEFAULT_CONTACT_FORM_URL,
+};
+
+export interface LeadPayload {
+  name?: string;
+  email: string;
+  sourceTag: string;
+  role?: string;
+  subject?: string;
+  message?: string;
+  resourceSlug?: string;
+}
+
+export interface LeadResult {
+  ok: boolean;
+  mode: 'endpoint' | 'fallback';
+  error?: string;
+}
+
+/** Reads UTM tracking parameters so every lead records which LinkedIn post or YouTube video sent it. */
+export function getUtmMeta(): Record<string, string> {
+  if (typeof window === 'undefined') return {};
+  const params = new URLSearchParams(window.location.search);
+  const utms: Record<string, string> = {};
+  for (const key of ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content']) {
+    const val = params.get(key);
+    if (val) utms[key] = val;
+  }
+  if (document.referrer) utms.referrer = document.referrer;
+  utms.page = window.location.pathname;
+  return utms;
+}
+
+export function hasConfiguredEndpoint(kind: 'lead' | 'workshop' | 'contact'): boolean {
+  return Boolean(ENDPOINTS[kind]);
+}
+
+/**
+ * Submits a lead cleanly to Kit (ConvertKit), Formspree, Web3Forms, or a custom JSON endpoint.
+ * Falls back gracefully when no endpoint env var is set yet so forms never dead-end.
+ */
+export async function submitLead(
+  kind: 'lead' | 'workshop' | 'contact',
+  payload: LeadPayload
+): Promise<LeadResult> {
+  const endpoint = ENDPOINTS[kind];
+  if (!endpoint) {
+    return { ok: true, mode: 'fallback' };
+  }
+
+  const utms = getUtmMeta();
+
+  try {
+    // Kit (ConvertKit) public form subscription endpoint expects form-data with email_address / first_name
+    const isKitForm = /kit\.com\/forms\/|convertkit\.com\/forms\//i.test(endpoint);
+
+    if (isKitForm) {
+      const formData = new FormData();
+      formData.append('email_address', payload.email);
+      if (payload.name) formData.append('fields[first_name]', payload.name);
+      formData.append('fields[lead_source]', payload.sourceTag);
+      if (payload.role) formData.append('fields[role]', payload.role);
+      if (payload.resourceSlug) formData.append('fields[resource]', payload.resourceSlug);
+      if (utms.utm_source) formData.append('fields[utm_source]', utms.utm_source);
+      if (utms.utm_campaign) formData.append('fields[utm_campaign]', utms.utm_campaign);
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { Accept: 'application/json' },
+        body: formData,
+      });
+
+      if (!res.ok) {
+        return {
+          ok: false,
+          mode: 'endpoint',
+          error: 'Could not save your details right now. Please try again in a moment.',
+        };
+      }
+      return { ok: true, mode: 'endpoint' };
+    }
+
+    // Standard JSON endpoint (Formspree, Brevo proxy, Zapier/Make webhook, Vercel API, etc.)
+    const res = await fetch(endpoint, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        ...payload,
+        ...utms,
+        submittedAt: new Date().toISOString(),
+      }),
+    });
+
+    if (!res.ok) {
+      return {
+        ok: false,
+        mode: 'endpoint',
+        error: 'Something went wrong while sending. Please try again or email info@gravonlabs.com.',
+      };
+    }
+
+    return { ok: true, mode: 'endpoint' };
+  } catch {
+    return {
+      ok: false,
+      mode: 'endpoint',
+      error: 'Network hiccup — please try again or email info@gravonlabs.com directly.',
+    };
+  }
+}

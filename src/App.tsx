@@ -2,12 +2,14 @@ import { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, useLocation, useNavigate } from 'react-router-dom';
 import { Home } from './pages/Home';
 import { AboutUs } from './pages/AboutUs';
+import { Workshop } from './pages/Workshop';
+import { Resources } from './pages/Resources';
 import { Footer } from './components/Footer';
-import { Hexagon } from 'lucide-react';
+import { BrandLogo } from './components/BrandLogo';
 import './index.css';
 
 const NAV_LINKS = [
-  { label: 'Capabilities', id: 'capabilities' },
+  { label: 'Services', id: 'services' },
   { label: 'Work', id: 'work' },
   { label: 'Approach', id: 'approach' },
 ];
@@ -32,9 +34,8 @@ function NavigationBar() {
     <nav className="top-nav">
       <div className="nav-inner">
         <div className="nav-brand">
-          <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '0.55rem', color: 'inherit' }}>
-            <Hexagon size={22} className="logo-icon" />
-            <span>GravonLabs</span>
+          <Link to="/" style={{ display: 'flex', alignItems: 'center', color: 'inherit' }}>
+            <BrandLogo variant="light" />
           </Link>
         </div>
 
@@ -50,6 +51,18 @@ function NavigationBar() {
             </a>
           ))}
           <Link
+            to="/resources"
+            className={`nav-link ${location.pathname.startsWith('/resources') ? 'is-active' : ''}`}
+          >
+            Resources
+          </Link>
+          <Link
+            to="/workshop"
+            className={`nav-link ${location.pathname === '/workshop' ? 'is-active' : ''}`}
+          >
+            Workshop
+          </Link>
+          <Link
             to="/about"
             className={`nav-link ${location.pathname === '/about' ? 'is-active' : ''}`}
           >
@@ -58,9 +71,15 @@ function NavigationBar() {
         </div>
 
         <div className="nav-actions">
-          <a href="/#contact" className="btn btn--primary" onClick={(e) => goToAnchor(e, 'contact')}>
-            Book a call
-          </a>
+          {location.pathname === '/workshop' ? (
+            <a href="#register" className="btn btn--primary">
+              Reserve my seat
+            </a>
+          ) : (
+            <a href="/#contact" className="btn btn--primary" onClick={(e) => goToAnchor(e, 'contact')}>
+              Book a call
+            </a>
+          )}
         </div>
       </div>
     </nav>
@@ -81,6 +100,9 @@ function AppContent() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/resources" element={<Resources />} />
+        <Route path="/resources/:slug" element={<Resources />} />
+        <Route path="/workshop" element={<Workshop />} />
         <Route path="/about" element={<AboutUs />} />
       </Routes>
 
