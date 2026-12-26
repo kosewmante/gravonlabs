@@ -8,8 +8,7 @@ import {
   CheckCircle2,
   Clapperboard,
   ExternalLink,
-  GraduationCap,
-  Send,
+  Radio,
   ShieldAlert,
   Smartphone,
   Sparkles,
@@ -18,6 +17,8 @@ import {
 import { SITE_LINKS } from '../lib/leads';
 
 type Category = 'all' | 'apps' | 'ai';
+type Theme = 'emerald' | 'amber' | 'indigo' | 'sky' | 'teal' | 'rose';
+type Span = 'featured' | 'narrow' | 'half';
 
 interface ProjectAction {
   label: string;
@@ -29,6 +30,8 @@ interface ProjectAction {
 interface ProjectItem {
   id: string;
   category: Exclude<Category, 'all'>;
+  theme: Theme;
+  span: Span;
   sector: string;
   status: string;
   title: string;
@@ -42,12 +45,14 @@ const PROJECTS: ProjectItem[] = [
   {
     id: 'grammaredge',
     category: 'apps',
-    sector: 'EdTech · Mobile & Web',
-    status: 'Live · Google Play & Web',
+    theme: 'emerald',
+    span: 'featured',
+    sector: 'Flagship Product · Mobile & Web',
+    status: 'Live on Google Play & Web',
     title: 'GrammarEdge+',
     summary:
-      '11+ and Key Stage 2 exam preparation app with interactive practice questions, exam-board modes, and mastery analytics — live on Google Play and the web (iOS coming soon).',
-    tags: ['11+ & KS2', 'Android & Web', 'Mastery Analytics'],
+      '11+ and Key Stage 2 exam preparation app covering Maths, English, Verbal, Non-Verbal, and Spatial reasoning — with exam-board modes (GL, CEM, ISEB, FSCE) and mastery analytics. Live on Android & Web, iOS coming soon.',
+    tags: ['11+ & KS2', 'Google Play', 'Web App', 'Exam-Board Modes'],
     actions: [
       {
         label: 'Open Web App',
@@ -62,31 +67,81 @@ const PROJECTS: ProjectItem[] = [
       },
     ],
     visual: (
-      <div className="wk-vis wk-vis--edu" aria-hidden="true">
-        <div className="wk-vis-bar">
-          <span className="wk-vis-pill is-teal">
-            <GraduationCap size={12} /> 11+ &amp; KS2
-          </span>
-          <span className="wk-vis-mono">GOOGLE PLAY · WEB</span>
+      <div className="wk-phones" aria-hidden="true">
+        <div className="wk-phones-backdrop">
+          <img
+            src="/images/work/grammaredge-hero.png"
+            alt="GrammarEdge+ welcome screen"
+            width={412}
+            height={586}
+            loading="lazy"
+          />
         </div>
-        <div className="wk-edu-grid">
-          <div className="wk-edu-score">
-            <span className="wk-edu-num">92%</span>
-            <span className="wk-edu-lbl">Exam Readiness</span>
+        <div className="wk-phone wk-phone--back">
+          <div className="wk-phone-notch" />
+          <img
+            src="/images/work/grammaredge-practice.png"
+            alt="GrammarEdge+ practice questions screen"
+            width={500}
+            height={1024}
+            loading="lazy"
+          />
+        </div>
+        <div className="wk-phone wk-phone--front">
+          <div className="wk-phone-notch" />
+          <img
+            src="/images/work/grammaredge-subjects.png"
+            alt="GrammarEdge+ subjects screen"
+            width={500}
+            height={1024}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'hobbs-catering',
+    category: 'apps',
+    theme: 'amber',
+    span: 'narrow',
+    sector: 'Food & Schools · Web App',
+    status: 'Live Web App',
+    title: 'Hobbs School Meal Ordering',
+    summary:
+      'Mobile-first school lunch ordering where parents pre-order weekly menus, manage dietary profiles, and get instant allergen conflict alerts before checkout.',
+    tags: ['Allergen Guard', 'Dietary Profiles', 'Parent Ordering'],
+    actions: [
+      {
+        label: 'View Live App',
+        href: 'https://hobbs-catering.vercel.app/',
+        primary: true,
+        icon: 'external',
+      },
+    ],
+    visual: (
+      <div className="wk-hobbs" aria-hidden="true">
+        <div className="wk-hobbs-head">
+          <span className="wk-chip wk-chip--amber">
+            <UtensilsCrossed size={12} /> Allergen Guard Active
+          </span>
+          <span className="wk-mono">5-DAY MENU</span>
+        </div>
+        <div className="wk-meal-card">
+          <div className="wk-meal-row is-safe">
+            <CheckCircle2 size={14} />
+            <span>Roast Chicken &amp; Herb Veg</span>
+            <b>SAFE</b>
           </div>
-          <div className="wk-edu-bars">
-            <div>
-              <span>Maths Reasoning</span>
-              <div className="wk-track"><i style={{ width: '94%' }} /></div>
-            </div>
-            <div>
-              <span>Verbal &amp; English</span>
-              <div className="wk-track"><i style={{ width: '88%' }} /></div>
-            </div>
-            <div>
-              <span>Non-Verbal</span>
-              <div className="wk-track"><i style={{ width: '91%' }} /></div>
-            </div>
+          <div className="wk-meal-row is-alert">
+            <ShieldAlert size={14} />
+            <span>Creamy Tomato Pasta</span>
+            <b>DAIRY</b>
+          </div>
+          <div className="wk-meal-row is-safe">
+            <CheckCircle2 size={14} />
+            <span>Jacket Potato &amp; Beans</span>
+            <b>SAFE</b>
           </div>
         </div>
       </div>
@@ -95,12 +150,14 @@ const PROJECTS: ProjectItem[] = [
   {
     id: 'newlife-course',
     category: 'apps',
-    sector: 'Charity · AI LMS',
-    status: 'Live · Web App',
+    theme: 'indigo',
+    span: 'half',
+    sector: 'Charity · AI Learning Platform',
+    status: 'Live AI LMS',
     title: 'NewLife Course',
     summary:
-      'AI-enabled internal learning management system built for a national charity — delivering structured multi-module courses, AI study support, and real-time learner progress tracking.',
-    tags: ['AI Study Assistant', 'Multi-Module LMS', 'Progress Tracking'],
+      'AI-enabled internal learning management system built for a national charity — delivering structured multi-module courses, an AI study companion, and real-time learner progress tracking.',
+    tags: ['AI Study Assistant', 'Multi-Module LMS', 'Cohort Tracking'],
     actions: [
       {
         label: 'Live Platform',
@@ -115,73 +172,26 @@ const PROJECTS: ProjectItem[] = [
       },
     ],
     visual: (
-      <div className="wk-vis" aria-hidden="true">
-        <div className="wk-vis-bar">
-          <span className="wk-vis-pill is-teal">
-            <BookOpen size={12} /> AI LMS
-          </span>
-          <span className="wk-vis-mono">NEXT.JS · PRISMA · AI</span>
+      <div className="wk-browser" aria-hidden="true">
+        <div className="wk-browser-top">
+          <span className="wk-dots"><i /><i /><i /></span>
+          <span className="wk-url">new-life-course / lesson-intro</span>
+          <span className="wk-chip wk-chip--indigo">AI Tutor</span>
         </div>
-        <div className="wk-lms-list">
-          <div className="wk-lms-row is-active">
-            <CheckCircle2 size={14} className="wk-teal" />
-            <span>01 · Foundations &amp; Orientation</span>
-            <span className="wk-vis-mono">100%</span>
+        <div className="wk-browser-body wk-lms-stage">
+          <div className="wk-lms-prog">
+            <div className="wk-lms-prog-top">
+              <span>Module 01 · Foundations</span>
+              <strong>78%</strong>
+            </div>
+            <div className="wk-bar-track"><span style={{ width: '78%' }} /></div>
           </div>
-          <div className="wk-lms-row">
-            <Sparkles size={14} className="wk-teal" />
-            <span>02 · AI Study Companion Active</span>
-            <span className="wk-vis-mono">LIVE</span>
-          </div>
-          <div className="wk-lms-row">
-            <CheckCircle2 size={14} className="wk-muted" />
-            <span>03 · Leadership &amp; Cohort Analytics</span>
-            <span className="wk-vis-mono">TRACKED</span>
-          </div>
-        </div>
-      </div>
-    ),
-  },
-  {
-    id: 'hobbs-catering',
-    category: 'apps',
-    sector: 'Food & Schools · Web App',
-    status: 'Live · Web App',
-    title: 'Hobbs School Meal Ordering',
-    summary:
-      'Mobile-first school lunch ordering platform where parents pre-order meals, manage student dietary profiles, and get automatic allergen conflict alerts before checkout.',
-    tags: ['Allergen Conflict Guard', 'Dietary Profiles', 'Parent Ordering'],
-    actions: [
-      {
-        label: 'View Live App',
-        href: 'https://hobbs-catering.vercel.app/',
-        primary: true,
-        icon: 'external',
-      },
-    ],
-    visual: (
-      <div className="wk-vis" aria-hidden="true">
-        <div className="wk-vis-bar">
-          <span className="wk-vis-pill is-teal">
-            <UtensilsCrossed size={12} /> SCHOOL MENU
-          </span>
-          <span className="wk-vis-mono">ALLERGEN SAFE</span>
-        </div>
-        <div className="wk-lms-list">
-          <div className="wk-lms-row is-active">
-            <CheckCircle2 size={14} className="wk-teal" />
-            <span>Mon · Roast Chicken &amp; Veg</span>
-            <span className="wk-badge-ok">SAFE</span>
-          </div>
-          <div className="wk-lms-row">
-            <ShieldAlert size={14} className="wk-warn" />
-            <span>Tue · Creamy Pasta Bake</span>
-            <span className="wk-badge-warn">DAIRY CHECK</span>
-          </div>
-          <div className="wk-lms-row">
-            <CheckCircle2 size={14} className="wk-teal" />
-            <span>BACS Order Summary Ready</span>
-            <span className="wk-vis-mono">5 DAYS</span>
+          <div className="wk-ai-bubble">
+            <Sparkles size={14} />
+            <span>
+              <strong>AI Study Companion:</strong> &ldquo;Want a 3-point summary or quick
+              practice quiz for this chapter?&rdquo;
+            </span>
           </div>
         </div>
       </div>
@@ -190,12 +200,14 @@ const PROJECTS: ProjectItem[] = [
   {
     id: 'asset-register',
     category: 'apps',
+    theme: 'sky',
+    span: 'half',
     sector: 'Operations · Enterprise App',
-    status: 'Live · Private Client System',
+    status: 'Private Client System',
     title: 'Asset & Property Register',
     summary:
-      'Centralized asset and property registration platform replacing scattered spreadsheets with role-based admin dashboards, document storage, and audit-ready reporting.',
-    tags: ['Asset & Property DB', 'Role-Based Access', 'Audit Dashboards'],
+      'Centralized asset and property management system replacing scattered spreadsheets with role-based admin dashboards, document vaults, and audit-ready reporting.',
+    tags: ['Asset & Property DB', 'Role-Based Access', 'Audit Trail'],
     actions: [
       {
         label: 'Book a Live Demo',
@@ -205,25 +217,31 @@ const PROJECTS: ProjectItem[] = [
       },
     ],
     visual: (
-      <div className="wk-vis" aria-hidden="true">
-        <div className="wk-vis-bar">
-          <span className="wk-vis-pill is-teal">
-            <Building2 size={12} /> ASSET REGISTER
+      <div className="wk-dash" aria-hidden="true">
+        <div className="wk-dash-top">
+          <span className="wk-chip wk-chip--sky">
+            <Building2 size={12} /> Audit-Ready Register
           </span>
-          <span className="wk-vis-mono">AUDIT READY</span>
+          <span className="wk-mono">100% VERIFIED</span>
         </div>
-        <div className="wk-stat-row">
-          <div className="wk-stat-box">
-            <strong>Assets</strong>
-            <span>Tracked Live</span>
+        <div className="wk-dash-grid">
+          <div className="wk-chart" role="presentation">
+            <span style={{ height: '42%' }} />
+            <span style={{ height: '65%' }} />
+            <span style={{ height: '54%' }} />
+            <span style={{ height: '82%' }} />
+            <span style={{ height: '74%' }} />
+            <span style={{ height: '94%' }} className="is-peak" />
           </div>
-          <div className="wk-stat-box">
-            <strong>Properties</strong>
-            <span>Docs &amp; Deeds</span>
-          </div>
-          <div className="wk-stat-box is-accent">
-            <strong>Admin</strong>
-            <span>Verified</span>
+          <div className="wk-dash-kpis">
+            <div>
+              <strong>Assets &amp; Fleet</strong>
+              <span>Live inventory log</span>
+            </div>
+            <div>
+              <strong>Property Deeds</strong>
+              <span>Role-locked vault</span>
+            </div>
           </div>
         </div>
       </div>
@@ -232,8 +250,10 @@ const PROJECTS: ProjectItem[] = [
   {
     id: 'linkedin-engine',
     category: 'ai',
+    theme: 'teal',
+    span: 'half',
     sector: 'AI Agents · Marketing Automation',
-    status: 'Production AI Engine',
+    status: 'Running 24/7',
     title: 'Autonomous LinkedIn Engine',
     summary:
       '24/7 cloud agent that scouts trending AI news, drafts brand-voice posts with custom candid visuals, sends them to Slack for 1-tap approval, and publishes automatically via the LinkedIn API.',
@@ -247,21 +267,31 @@ const PROJECTS: ProjectItem[] = [
       },
     ],
     visual: (
-      <div className="wk-vis" aria-hidden="true">
-        <div className="wk-vis-bar">
-          <span className="wk-vis-pill is-teal">
-            <Send size={12} /> 24/7 AGENT
+      <div className="wk-agent" aria-hidden="true">
+        <div className="wk-agent-top">
+          <span className="wk-live-pill">
+            <Radio size={12} /> 24/7 Autonomous Loop
           </span>
-          <span className="wk-vis-mono">GITHUB ACTIONS · AI</span>
+          <span className="wk-mono">GITHUB ACTIONS · SLACK</span>
         </div>
-        <div className="wk-pipe">
-          <div className="wk-pipe-node">Scout News</div>
-          <span className="wk-pipe-arrow">→</span>
-          <div className="wk-pipe-node">Draft + Photo</div>
-          <span className="wk-pipe-arrow">→</span>
-          <div className="wk-pipe-node is-lit">Slack ✅</div>
-          <span className="wk-pipe-arrow">→</span>
-          <div className="wk-pipe-node is-lit">Published</div>
+        <div className="wk-flow">
+          <div className="wk-flow-beam" />
+          <div className="wk-flow-node">
+            <b>01</b>
+            <span>Scout News</span>
+          </div>
+          <div className="wk-flow-node">
+            <b>02</b>
+            <span>Draft + Photo</span>
+          </div>
+          <div className="wk-flow-node is-lit">
+            <b>03</b>
+            <span>Slack ✅</span>
+          </div>
+          <div className="wk-flow-node is-lit">
+            <b>04</b>
+            <span>Published</span>
+          </div>
         </div>
       </div>
     ),
@@ -269,6 +299,8 @@ const PROJECTS: ProjectItem[] = [
   {
     id: 'avatar-video-studio',
     category: 'ai',
+    theme: 'rose',
+    span: 'half',
     sector: 'AI Media · Production Pipeline',
     status: 'Production AI Pipeline',
     title: 'End-to-End Avatar Video Studio',
@@ -284,22 +316,26 @@ const PROJECTS: ProjectItem[] = [
       },
     ],
     visual: (
-      <div className="wk-vis" aria-hidden="true">
-        <div className="wk-vis-bar">
-          <span className="wk-vis-pill is-teal">
-            <Clapperboard size={12} /> VIDEO PIPELINE
+      <div className="wk-studio" aria-hidden="true">
+        <div className="wk-studio-top">
+          <span className="wk-chip wk-chip--rose">
+            <Clapperboard size={12} /> Studio Pipeline
           </span>
-          <span className="wk-vis-mono">1080P · -16 LUFS</span>
-        </div>
-        <div className="wk-timeline">
-          <div className="wk-tl-track">
-            <span className="wk-tl-seg is-teal" style={{ width: '34%' }}>SCRIPT + VO</span>
-            <span className="wk-tl-seg" style={{ width: '38%' }}>MOTION FX</span>
-            <span className="wk-tl-seg is-teal" style={{ width: '24%' }}>RENDER</span>
+          <div className="wk-eq">
+            <i /><i /><i /><i /><i /><i />
           </div>
-          <div className="wk-tl-track">
-            <span className="wk-tl-seg is-dim" style={{ width: '48%' }}>WORD-SYNC CAPTIONS</span>
-            <span className="wk-tl-seg is-dim" style={{ width: '48%' }}>STUDIO SFX + BGM</span>
+          <span className="wk-mono">1080P · -16 LUFS</span>
+        </div>
+        <div className="wk-nle">
+          <div className="wk-playhead" />
+          <div className="wk-nle-row">
+            <span className="wk-clip wk-clip--violet" style={{ width: '32%' }}>AI Script + VO</span>
+            <span className="wk-clip wk-clip--rose" style={{ width: '40%' }}>Motion Graphics</span>
+            <span className="wk-clip wk-clip--teal" style={{ width: '24%' }}>Export</span>
+          </div>
+          <div className="wk-nle-row">
+            <span className="wk-clip wk-clip--dim" style={{ width: '48%' }}>Word-Sync Captions</span>
+            <span className="wk-clip wk-clip--dim" style={{ width: '48%' }}>Studio SFX + BGM Mix</span>
           </div>
         </div>
       </div>
@@ -365,25 +401,25 @@ export const ProofSection = () => {
           </div>
         </div>
 
-        <div className="work-grid">
+        <div className="bento-grid">
           {visibleProjects.map((project, i) => (
             <motion.article
               key={project.id}
-              className="work-card"
+              className={`bento-card bento-card--${project.span} bento-theme--${project.theme}`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.45, delay: i * 0.06, ease: EASE }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ duration: 0.45, delay: i * 0.05, ease: EASE }}
             >
-              <div className="work-visual-wrap">{project.visual}</div>
+              <div className="bento-stage">{project.visual}</div>
 
-              <div className="work-body">
+              <div className="bento-body">
                 <div className="work-meta">
                   <span className="work-sector">{project.sector}</span>
-                  <span className="work-status">{project.status}</span>
+                  <span className="bento-status">{project.status}</span>
                 </div>
 
-                <h3 className="work-title">{project.title}</h3>
+                <h3 className="bento-title">{project.title}</h3>
                 <p className="work-desc">{project.summary}</p>
 
                 <div className="work-tags">
