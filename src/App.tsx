@@ -104,6 +104,7 @@ function AppContent() {
         <Route path="/resources/:slug" element={<Resources />} />
         <Route path="/workshop" element={<Workshop />} />
         <Route path="/about" element={<AboutUs />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
 
       <Footer />
