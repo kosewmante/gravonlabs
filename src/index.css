@@ -2266,3 +2266,84 @@ img { max-width: 100%; display: block; }
   }
   .wk-flow-beam { display: none; }
 }
+
+
+/* =========================================================
+   Mobile Hamburger Navigation Drawer (< 860px)
+   ========================================================= */
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.nav-menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--r-sm);
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+.nav-menu-toggle:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.mobile-nav-drawer {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(244, 242, 237, 0.98);
+  backdrop-filter: saturate(180%) blur(14px);
+  border-bottom: 1px solid var(--color-border-strong);
+  box-shadow: var(--shadow-lg);
+  padding: 0.75rem clamp(1.25rem, 5vw, 2.5rem) 1.25rem;
+  z-index: 49;
+}
+.mobile-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  max-width: var(--maxw);
+  margin: 0 auto;
+}
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  padding: 0.85rem 0.75rem;
+  border-radius: var(--r-sm);
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 600;
+  color: var(--color-text);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.mobile-nav-link:hover,
+.mobile-nav-link.is-active {
+  background: rgba(13, 148, 136, 0.1);
+  color: var(--color-primary);
+}
+.mobile-nav-cta {
+  margin-top: 0.65rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 480px) {
+  .nav-cta-desktop {
+    padding: 0.55rem 0.85rem;
+    font-size: 0.84rem;
+    min-height: 40px;
+  }
+}
+
+@media (min-width: 860px) {
+  .nav-menu-toggle,
+  .mobile-nav-drawer {
+    display: none;
+  }
+}
