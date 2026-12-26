@@ -286,7 +286,7 @@ const PROJECTS: ProjectItem[] = [
           </div>
           <div className="wk-flow-node is-lit">
             <b>03</b>
-            <span>Slack ✅</span>
+            <span>Review on phone</span>
           </div>
           <div className="wk-flow-node is-lit">
             <b>04</b>
