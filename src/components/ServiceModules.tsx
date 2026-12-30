@@ -78,6 +78,27 @@ export const ServiceModules = () => {
             </motion.div>
           ))}
         </div>
+
+        <motion.div
+          className="cloud-callout"
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.45, ease: EASE }}
+        >
+          <div className="cloud-callout-copy">
+            <div className="eyebrow">Also from GravonLabs · Microsoft Azure &amp; Entra</div>
+            <h3>Cloud Foundations, Identity Security &amp; Migrations</h3>
+            <p>
+              From Zero Trust sign-in and UK compliance (Cyber Essentials Plus, ISO 27001, DORA) to
+              smooth Azure migrations, cost control, and project rescue — built in plain English.
+            </p>
+          </div>
+          <Link to="/cloud" className="btn btn--on-ink-primary btn--lg">
+            Explore Cloud Services
+            <ArrowRight size={17} />
+          </Link>
+        </motion.div>
       </div>
     </section>
   );

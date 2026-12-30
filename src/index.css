@@ -2347,3 +2347,174 @@ img { max-width: 100%; display: block; }
     display: none;
   }
 }
+
+/* ============================================================
+   Cloud & Security Services (/cloud + Home callout)
+   ============================================================ */
+.cloud-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2rem;
+}
+
+.cloud-standards {
+  background: var(--color-surface);
+  border-block: 1px solid var(--color-border);
+  padding-block: 1.25rem;
+}
+.cloud-standards-inner {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+.cloud-standards-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+.cloud-standards-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.cloud-standard-pill {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-full);
+  padding: 0.3rem 0.75rem;
+}
+
+.cloud-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+@media (min-width: 900px) {
+  .cloud-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.cloud-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-lg);
+  padding: clamp(1.5rem, 3vw, 2.1rem);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+.cloud-card:hover {
+  border-color: var(--color-border-strong);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+.cloud-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.cloud-card-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.cloud-card-num {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+.cloud-card-platform {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--r-full);
+  padding: 0.2rem 0.65rem;
+}
+.cloud-card-title {
+  font-size: clamp(1.3rem, 2.1vw, 1.55rem);
+  line-height: 1.15;
+}
+.cloud-card-summary {
+  color: var(--color-text-muted);
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+.cloud-outcomes {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  flex: 1;
+}
+.cloud-outcomes li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+}
+.cloud-outcomes li strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+.cloud-check {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(11, 122, 87, 0.1);
+  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+}
+
+/* Home — Cloud & Security callout card under AI services */
+.cloud-callout {
+  margin-top: 1.75rem;
+  background: var(--color-ink);
+  color: var(--color-text-on-ink);
+  border-radius: var(--r-lg);
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  box-shadow: var(--shadow-md);
+}
+.cloud-callout-copy {
+  max-width: 44rem;
+}
+.cloud-callout-copy .eyebrow {
+  color: var(--color-accent-on-ink);
+  margin-bottom: 0.6rem;
+}
+.cloud-callout-copy h3 {
+  color: #ffffff;
+  font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+  margin-bottom: 0.5rem;
+}
+.cloud-callout-copy p {
+  color: var(--color-text-on-ink-muted);
+  font-size: 0.96rem;
+  line-height: 1.6;
+}

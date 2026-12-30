@@ -22,6 +22,7 @@ export const Footer = () => {
               <h5>Explore</h5>
               <ul>
                 <li><a href="/#services">Services</a></li>
+                <li><Link to="/cloud">Cloud &amp; Security</Link></li>
                 <li><a href="/#work">Selected work</a></li>
                 <li><a href="/#approach">How we work</a></li>
                 <li><Link to="/resources">Free Resources</Link></li>
@@ -59,7 +60,7 @@ export const Footer = () => {
 
         <div className="footer-bottom">
           <span>© {YEAR} GravonLabs. All rights reserved.</span>
-          <span className="mono">App Development · Process Automation · AI Training · AI Agents</span>
+          <span className="mono">AI &amp; Automation · Cloud &amp; Security · Advisory</span>
         </div>
       </div>
     </footer>

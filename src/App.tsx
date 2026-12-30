@@ -5,6 +5,7 @@ import { Home } from './pages/Home';
 import { AboutUs } from './pages/AboutUs';
 import { Workshop } from './pages/Workshop';
 import { Resources } from './pages/Resources';
+import { CloudServices } from './pages/CloudServices';
 import { NotFound } from './pages/NotFound';
 import { Footer } from './components/Footer';
 import { BrandLogo } from './components/BrandLogo';
@@ -73,6 +74,12 @@ function NavigationBar() {
             </a>
           ))}
           <Link
+            to="/cloud"
+            className={`nav-link ${location.pathname === '/cloud' ? 'is-active' : ''}`}
+          >
+            Cloud
+          </Link>
+          <Link
             to="/resources"
             className={`nav-link ${location.pathname.startsWith('/resources') ? 'is-active' : ''}`}
           >
@@ -134,6 +141,14 @@ function NavigationBar() {
                 {item.label}
               </a>
             ))}
+            <Link
+              to="/cloud"
+              role="menuitem"
+              className={`mobile-nav-link ${location.pathname === '/cloud' ? 'is-active' : ''}`}
+              onClick={() => setMenuOpen(false)}
+            >
+              Cloud &amp; Security
+            </Link>
             <Link
               to="/resources"
               role="menuitem"
@@ -199,6 +214,7 @@ function AppContent() {
 
       <Routes>
         <Route path="/" element={<Home />} />
+        <Route path="/cloud" element={<CloudServices />} />
         <Route path="/resources" element={<Resources />} />
         <Route path="/resources/:slug" element={<Resources />} />
         <Route path="/workshop" element={<Workshop />} />
