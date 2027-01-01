@@ -59,6 +59,27 @@ export function hasConfiguredEndpoint(kind: 'lead' | 'workshop' | 'contact'): bo
   return Boolean(ENDPOINTS[kind]);
 }
 
+async function syncToCrm(
+  kind: 'lead' | 'workshop' | 'contact',
+  payload: LeadPayload,
+  utms: Record<string, string>
+): Promise<void> {
+  try {
+    await fetch('/api/crm', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        kind,
+        ...payload,
+        ...utms,
+      }),
+      keepalive: true,
+    });
+  } catch {
+    // Non-blocking: never interfere with Kit or Formspree submissions.
+  }
+}
+
 /**
  * Submits a lead cleanly to Kit (ConvertKit), Formspree, Web3Forms, or a custom JSON endpoint.
  * Falls back gracefully when no endpoint env var is set yet so forms never dead-end.
@@ -101,6 +122,7 @@ export async function submitLead(
           error: 'Could not save your details right now. Please try again in a moment.',
         };
       }
+      void syncToCrm(kind, payload, utms);
       return { ok: true, mode: 'endpoint' };
     }
 
@@ -126,6 +148,7 @@ export async function submitLead(
       };
     }
 
+    void syncToCrm(kind, payload, utms);
     return { ok: true, mode: 'endpoint' };
   } catch {
     return {
