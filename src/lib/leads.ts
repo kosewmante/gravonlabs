@@ -59,15 +59,20 @@ export function hasConfiguredEndpoint(kind: 'lead' | 'workshop' | 'contact'): bo
   return Boolean(ENDPOINTS[kind]);
 }
 
+interface CrmSyncResult {
+  ok: boolean;
+  emailSent?: boolean;
+}
+
 async function syncToCrm(
   kind: 'lead' | 'workshop' | 'contact',
   payload: LeadPayload,
   utms: Record<string, string>
-): Promise<void> {
+): Promise<CrmSyncResult> {
   const controller = new AbortController();
-  const timeoutId = setTimeout(() => controller.abort(), 3500);
+  const timeoutId = setTimeout(() => controller.abort(), 4500);
   try {
-    await fetch('/api/crm', {
+    const res = await fetch('/api/crm', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
@@ -78,8 +83,15 @@ async function syncToCrm(
       keepalive: true,
       signal: controller.signal,
     });
+    if (!res.ok) return { ok: false, emailSent: false };
+    const data = (await res.json()) as CrmSyncResult;
+    return {
+      ok: Boolean(data?.ok),
+      emailSent: Boolean(data?.emailSent),
+    };
   } catch {
     // Non-blocking: never interfere with Kit or Formspree submissions.
+    return { ok: false, emailSent: false };
   } finally {
     clearTimeout(timeoutId);
   }
@@ -87,18 +99,79 @@ async function syncToCrm(
 
 /**
  * Submits a lead cleanly to Kit (ConvertKit), Formspree, Web3Forms, or a custom JSON endpoint.
- * Falls back gracefully when no endpoint env var is set yet so forms never dead-end.
+ * For contact forms, tries /api/crm (HubSpot + branded Resend email) first to avoid duplicates,
+ * and falls back cleanly to Formspree whenever RESEND_API_KEY isn't configured yet.
  */
 export async function submitLead(
   kind: 'lead' | 'workshop' | 'contact',
   payload: LeadPayload
 ): Promise<LeadResult> {
   const endpoint = ENDPOINTS[kind];
+  const utms = getUtmMeta();
+
+  if (kind === 'contact') {
+    const crm = await syncToCrm('contact', payload, utms);
+    if (crm.emailSent) {
+      return { ok: true, mode: 'endpoint' };
+    }
+    if (!endpoint) {
+      return { ok: true, mode: 'fallback' };
+    }
+    try {
+      const isFormspree = /formspree\.io\/f\//i.test(endpoint);
+      const requestBody = isFormspree
+        ? {
+            _subject: `New GravonLabs Enquiry: ${payload.subject || 'Website Contact'} — ${payload.name || payload.email}`,
+            Name: payload.name || '(not provided)',
+            email: payload.email,
+            Subject: payload.subject || 'Project enquiry — GravonLabs',
+            Message: payload.message || '',
+            'Submitted from': utms.page || '/',
+            Received: `${new Intl.DateTimeFormat('en-GB', {
+              dateStyle: 'medium',
+              timeStyle: 'short',
+              timeZone: 'Europe/London',
+            }).format(new Date())} UK`,
+            ...(utms.referrer ? { Referrer: utms.referrer } : {}),
+            ...(utms.utm_source ? { 'Campaign Source': utms.utm_source } : {}),
+            ...(utms.utm_campaign ? { Campaign: utms.utm_campaign } : {}),
+          }
+        : {
+            ...payload,
+            ...utms,
+            submittedAt: new Date().toISOString(),
+          };
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify(requestBody),
+      });
+
+      if (!res.ok) {
+        return {
+          ok: false,
+          mode: 'endpoint',
+          error: 'Something went wrong while sending. Please try again or email info@gravonlabs.com.',
+        };
+      }
+
+      return { ok: true, mode: 'endpoint' };
+    } catch {
+      return {
+        ok: false,
+        mode: 'endpoint',
+        error: 'Network hiccup — please try again or email info@gravonlabs.com directly.',
+      };
+    }
+  }
+
   if (!endpoint) {
     return { ok: true, mode: 'fallback' };
   }
-
-  const utms = getUtmMeta();
 
   try {
     // Kit (ConvertKit) public form subscription endpoint expects form-data with email_address / first_name
@@ -131,31 +204,6 @@ export async function submitLead(
       return { ok: true, mode: 'endpoint' };
     }
 
-    const isFormspree = /formspree\.io\/f\//i.test(endpoint);
-    const requestBody = isFormspree
-      ? {
-          _subject: `New GravonLabs Enquiry: ${payload.subject || 'Website Contact'} — ${payload.name || payload.email}`,
-          _replyto: payload.email,
-          Name: payload.name || '(not provided)',
-          Email: payload.email,
-          Subject: payload.subject || 'Project enquiry — GravonLabs',
-          Message: payload.message || '',
-          'Submitted from': utms.page || '/',
-          Received: `${new Intl.DateTimeFormat('en-GB', {
-            dateStyle: 'medium',
-            timeStyle: 'short',
-            timeZone: 'Europe/London',
-          }).format(new Date())} UK`,
-          ...(utms.referrer ? { Referrer: utms.referrer } : {}),
-          ...(utms.utm_source ? { 'Campaign Source': utms.utm_source } : {}),
-          ...(utms.utm_campaign ? { Campaign: utms.utm_campaign } : {}),
-        }
-      : {
-          ...payload,
-          ...utms,
-          submittedAt: new Date().toISOString(),
-        };
-
     // Standard JSON endpoint (Formspree, Brevo proxy, Zapier/Make webhook, Vercel API, etc.)
     const res = await fetch(endpoint, {
       method: 'POST',
@@ -163,7 +211,11 @@ export async function submitLead(
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify(requestBody),
+      body: JSON.stringify({
+        ...payload,
+        ...utms,
+        submittedAt: new Date().toISOString(),
+      }),
     });
 
     if (!res.ok) {

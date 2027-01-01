@@ -65,6 +65,11 @@ const PROJECTS: ProjectItem[] = [
         href: 'https://play.google.com/store/apps/details?id=com.gravonlabs.grammaredge',
         icon: 'play',
       },
+      {
+        label: 'Book a call',
+        href: SITE_LINKS.bookingUrl,
+        icon: 'calendar',
+      },
     ],
     visual: (
       <div className="wk-phones" aria-hidden="true">
@@ -118,6 +123,11 @@ const PROJECTS: ProjectItem[] = [
         primary: true,
         icon: 'external',
       },
+      {
+        label: 'Book a call',
+        href: SITE_LINKS.bookingUrl,
+        icon: 'calendar',
+      },
     ],
     visual: (
       <div className="wk-hobbs" aria-hidden="true">
@@ -148,6 +158,140 @@ const PROJECTS: ProjectItem[] = [
     ),
   },
   {
+    id: 'godly-events',
+    category: 'apps',
+    theme: 'rose',
+    span: 'narrow',
+    sector: 'Events & Community · SaaS Platform',
+    status: 'Live Web App',
+    title: 'Godly Events',
+    summary:
+      'All-in-one event platform for faith communities, worship nights, conferences, and retreats — build a shareable event page in minutes with modular schedules, speaker profiles, QR tickets, and live capacity tracking.',
+    tags: ['QR Tickets & PDF', 'Event Builder', 'Live Guest List'],
+    actions: [
+      {
+        label: 'Visit Live App',
+        href: 'https://godlyevents.com/',
+        primary: true,
+        icon: 'external',
+      },
+      {
+        label: 'Book a call',
+        href: SITE_LINKS.bookingUrl,
+        icon: 'calendar',
+      },
+    ],
+    visual: (
+      <div className="wk-shot" aria-hidden="true">
+        <div className="wk-browser-top">
+          <span className="wk-dots"><i /><i /><i /></span>
+          <span className="wk-url">godlyevents.com</span>
+          <span className="wk-chip wk-chip--rose">QR Tickets</span>
+        </div>
+        <div className="wk-shot-frame">
+          <img
+            src="/images/work/godlyevents.png"
+            alt="Godly Events homepage preview"
+            width={1440}
+            height={900}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'godly-weddings',
+    category: 'apps',
+    theme: 'amber',
+    span: 'narrow',
+    sector: 'Weddings & Marketplace · Web Platform',
+    status: 'Live Platform',
+    title: 'Godly Weddings',
+    summary:
+      'Complete faith-centred wedding toolkit and vendor marketplace across the UK, Ghana, and the US — combining custom wedding websites, RSVP and seating charts, QR usher check-in, multi-currency budgets, and trusted vendor discovery.',
+    tags: ['Wedding Websites', 'Seating & QR Check-In', 'Vendor Directory'],
+    actions: [
+      {
+        label: 'Visit Live Platform',
+        href: 'https://godlyweddings.com/',
+        primary: true,
+        icon: 'external',
+      },
+      {
+        label: 'Live Example',
+        href: 'https://godlyweddings.com/w/romeo-juliet-1',
+        icon: 'external',
+      },
+      {
+        label: 'Book a call',
+        href: SITE_LINKS.bookingUrl,
+        icon: 'calendar',
+      },
+    ],
+    visual: (
+      <div className="wk-shot" aria-hidden="true">
+        <div className="wk-browser-top">
+          <span className="wk-dots"><i /><i /><i /></span>
+          <span className="wk-url">godlyweddings.com</span>
+          <span className="wk-chip wk-chip--amber">Couples &amp; Vendors</span>
+        </div>
+        <div className="wk-shot-frame">
+          <img
+            src="/images/work/godlyweddings.png"
+            alt="Godly Weddings Romeo & Juliet live wedding site"
+            width={1440}
+            height={900}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: 'liveoutline',
+    category: 'apps',
+    theme: 'sky',
+    span: 'narrow',
+    sector: 'Live Events & AV · Real-Time SaaS',
+    status: 'Live SaaS App',
+    title: 'LiveOutline',
+    summary:
+      'Paperless live event schedules that stay in sync across every phone, backstage crew view, venue TV screen, and speaker countdown monitor — with private AV cues and instant full-screen alerts.',
+    tags: ['Real-Time Sync', 'Backstage & AV Cues', 'Stage Timers'],
+    actions: [
+      {
+        label: 'Visit Live App',
+        href: 'https://www.liveoutline.com/',
+        primary: true,
+        icon: 'external',
+      },
+      {
+        label: 'Book a call',
+        href: SITE_LINKS.bookingUrl,
+        icon: 'calendar',
+      },
+    ],
+    visual: (
+      <div className="wk-shot" aria-hidden="true">
+        <div className="wk-browser-top">
+          <span className="wk-dots"><i /><i /><i /></span>
+          <span className="wk-url">liveoutline.com</span>
+          <span className="wk-chip wk-chip--sky">Live Sync</span>
+        </div>
+        <div className="wk-shot-frame">
+          <img
+            src="/images/work/liveoutline.png"
+            alt="LiveOutline homepage preview"
+            width={1440}
+            height={900}
+            loading="lazy"
+          />
+        </div>
+      </div>
+    ),
+  },
+  {
     id: 'newlife-course',
     category: 'apps',
     theme: 'indigo',
@@ -169,6 +313,11 @@ const PROJECTS: ProjectItem[] = [
         label: 'Preview Lesson',
         href: 'https://copuk-ndldc.vercel.app/preview-lesson/lesson-intro?courseSlug=new-life-course',
         icon: 'lesson',
+      },
+      {
+        label: 'Book a call',
+        href: SITE_LINKS.bookingUrl,
+        icon: 'calendar',
       },
     ],
     visual: (
@@ -344,8 +493,8 @@ const PROJECTS: ProjectItem[] = [
 ];
 
 const FILTERS: { id: Category; label: string }[] = [
-  { id: 'all', label: 'All Work (6)' },
-  { id: 'apps', label: 'Apps & Platforms (4)' },
+  { id: 'all', label: 'All Work (9)' },
+  { id: 'apps', label: 'Apps & Platforms (7)' },
   { id: 'ai', label: 'AI & Automation (2)' },
 ];
 
@@ -411,8 +560,6 @@ export const ProofSection = () => {
               viewport={{ once: true, margin: '-40px' }}
               transition={{ duration: 0.45, delay: i * 0.05, ease: EASE }}
             >
-              <div className="bento-stage">{project.visual}</div>
-
               <div className="bento-body">
                 <div className="work-meta">
                   <span className="work-sector">{project.sector}</span>
@@ -421,7 +568,11 @@ export const ProofSection = () => {
 
                 <h3 className="bento-title">{project.title}</h3>
                 <p className="work-desc">{project.summary}</p>
+              </div>
 
+              <div className="bento-stage">{project.visual}</div>
+
+              <div className="bento-foot">
                 <div className="work-tags">
                   {project.tags.map((t) => (
                     <span key={t} className="work-tag">
