@@ -1,9 +1,30 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { ArrowRight, CalendarPlus, CheckCircle2, Download } from 'lucide-react';
 import { SITE_LINKS, submitLead } from '../lib/leads';
 
 const CONTACT_EMAIL = SITE_LINKS.email;
+
+const GOOGLE_CALENDAR_URL =
+  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+  '&text=' +
+  encodeURIComponent('AI Automation for Beginners — Free Live Workshop (GravonLabs)') +
+  '&dates=20270221T160000Z/20270221T180000Z' +
+  '&details=' +
+  encodeURIComponent(
+    'Join GravonLabs for a free 2-hour live workshop on AI Automation for Beginners.\n\n' +
+      'What we will cover:\n' +
+      '- What AI automation is (in plain English)\n' +
+      '- Finding repetitive tasks worth automating\n' +
+      '- Live build of your first automation using Claude and Antigravity\n' +
+      '- Q&A + your step-by-step PDF guide\n\n' +
+      'Joining link: Sent by email from info@gravonlabs.com ahead of the session.\n' +
+      'Details: https://gravonlabs.com/workshop'
+  ) +
+  '&location=' +
+  encodeURIComponent('Online (joining link sent by email)');
+
+const ICS_CALENDAR_PATH = '/workshop-feb-2027.ics';
 
 const LEARN_ITEMS = [
   {
@@ -136,9 +157,32 @@ function RegistrationForm({ idPrefix }: { idPrefix: string }) {
             </>
           )}
         </p>
+        <div className="ws-cal-box">
+          <div className="ws-cal-label">Save the date (Sun 21 Feb 2027, 4pm–6pm UK)</div>
+          <div className="ws-cal-actions">
+            <a
+              href={GOOGLE_CALENDAR_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="btn btn--primary"
+            >
+              <CalendarPlus size={16} />
+              Google Calendar
+            </a>
+            <a
+              href={ICS_CALENDAR_PATH}
+              download="gravonlabs-ai-automation-workshop-feb-2027.ics"
+              className="btn btn--secondary"
+            >
+              <Download size={16} />
+              Apple / Outlook (.ics)
+            </a>
+          </div>
+        </div>
+
         <button
           type="button"
-          className="btn btn--secondary"
+          className="btn btn--ghost ws-done-reset"
           onClick={() => {
             setSubmittedName('');
             setName('');

@@ -1,0 +1,27 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//GravonLabs//Workshop Calendar Invite//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ai-automation-beginners-2027-02-21@gravonlabs.com
+DTSTAMP:20270101T120000Z
+DTSTART:20270221T160000Z
+DTEND:20270221T180000Z
+SUMMARY:AI Automation for Beginners — Free Live Workshop (GravonLabs)
+DESCRIPTION:Join GravonLabs for a free 2-hour live workshop on AI Automation for Beginners.\n\nWhat we will cover:\n- What AI automation is (in plain English)\n- Finding repetitive tasks worth automating\n- Live build of your first automation using Claude and Antigravity\n- Q&A + your step-by-step PDF guide\n\nJoining link: Check your confirmation/reminder email from info@gravonlabs.com.\nWebsite: https://gravonlabs.com/workshop
+LOCATION:Online (joining link sent by email)
+URL:https://gravonlabs.com/workshop
+STATUS:CONFIRMED
+BEGIN:VALARM
+TRIGGER:-P2D
+ACTION:DISPLAY
+DESCRIPTION:Reminder: AI Automation for Beginners workshop is in 2 days (Sun 21 Feb, 4pm UK time).
+END:VALARM
+BEGIN:VALARM
+TRIGGER:-PT1H
+ACTION:DISPLAY
+DESCRIPTION:Starting in 1 hour: AI Automation for Beginners live workshop (4pm UK time).
+END:VALARM
+END:VEVENT
+END:VCALENDAR

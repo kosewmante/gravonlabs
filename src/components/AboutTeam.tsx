@@ -9,10 +9,10 @@ const TEAM = [
     bio: 'Kwadwo has spent over two decades turning complex data environments into dependable operational systems across banking, pharmaceuticals and the public sector, from credit risk scorecards and stress testing to statistical outputs behind successful FDA and MHRA drug submissions. He founded GravonLabs to bring that regulatory-grade rigor to modern software and AI. Holding an MSc in Analytics, he leads product vision and technical architecture, building fraud detection, predictive modelling and automated data platforms that are resilient, scalable and ready for high-stakes decisions',
   },
   {
-    name: 'Yaw Sampene Buadu',
+    name: 'Dr Yaw Sampene Buadu',
     role: 'Systems & Software Engineer',
     photo: '/images/team/yaw',
-    bio: 'Holding an MSc in Systems and Software Engineering and conducting doctoral research in Computing and Communications at The Open University, Yaw anchors the systems architecture at GravonLabs. He specialises in distributed system design, human-computer interaction, and high-performance cloud infrastructure—engineering the robust, fault-tolerant foundations that power GravonLabs\'s data engines and AI platforms.',
+    bio: 'Holding a PhD in Computing and Communications from The Open University alongside an MSc in Systems and Software Engineering, Yaw anchors the systems architecture at GravonLabs. He specialises in distributed system design, human-computer interaction, and high-performance cloud infrastructure—engineering the robust, fault-tolerant foundations that power GravonLabs\'s data engines and AI platforms.',
   },
 ];
 
