@@ -10,6 +10,7 @@ export const SITE_LINKS = {
 };
 
 const DEFAULT_KIT_FORM_URL = 'https://app.kit.com/forms/10385305/subscriptions';
+const DEFAULT_WORKSHOP_FORM_URL = 'https://app.kit.com/forms/10424642/subscriptions';
 const DEFAULT_CONTACT_FORM_URL = 'https://formspree.io/f/xoewynkv';
 
 const ENDPOINTS = {
@@ -18,8 +19,7 @@ const ENDPOINTS = {
     DEFAULT_KIT_FORM_URL,
   workshop:
     (import.meta.env.VITE_WORKSHOP_ENDPOINT as string | undefined)?.trim() ||
-    (import.meta.env.VITE_LEAD_ENDPOINT as string | undefined)?.trim() ||
-    DEFAULT_KIT_FORM_URL,
+    DEFAULT_WORKSHOP_FORM_URL,
   contact:
     (import.meta.env.VITE_CONTACT_ENDPOINT as string | undefined)?.trim() ||
     DEFAULT_CONTACT_FORM_URL,
