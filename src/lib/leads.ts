@@ -64,6 +64,8 @@ async function syncToCrm(
   payload: LeadPayload,
   utms: Record<string, string>
 ): Promise<void> {
+  const controller = new AbortController();
+  const timeoutId = setTimeout(() => controller.abort(), 3500);
   try {
     await fetch('/api/crm', {
       method: 'POST',
@@ -74,9 +76,12 @@ async function syncToCrm(
         ...utms,
       }),
       keepalive: true,
+      signal: controller.signal,
     });
   } catch {
     // Non-blocking: never interfere with Kit or Formspree submissions.
+  } finally {
+    clearTimeout(timeoutId);
   }
 }
 
@@ -122,9 +127,34 @@ export async function submitLead(
           error: 'Could not save your details right now. Please try again in a moment.',
         };
       }
-      void syncToCrm(kind, payload, utms);
+      await syncToCrm(kind, payload, utms);
       return { ok: true, mode: 'endpoint' };
     }
+
+    const isFormspree = /formspree\.io\/f\//i.test(endpoint);
+    const requestBody = isFormspree
+      ? {
+          _subject: `New GravonLabs Enquiry: ${payload.subject || 'Website Contact'} — ${payload.name || payload.email}`,
+          _replyto: payload.email,
+          Name: payload.name || '(not provided)',
+          Email: payload.email,
+          Subject: payload.subject || 'Project enquiry — GravonLabs',
+          Message: payload.message || '',
+          'Submitted from': utms.page || '/',
+          Received: `${new Intl.DateTimeFormat('en-GB', {
+            dateStyle: 'medium',
+            timeStyle: 'short',
+            timeZone: 'Europe/London',
+          }).format(new Date())} UK`,
+          ...(utms.referrer ? { Referrer: utms.referrer } : {}),
+          ...(utms.utm_source ? { 'Campaign Source': utms.utm_source } : {}),
+          ...(utms.utm_campaign ? { Campaign: utms.utm_campaign } : {}),
+        }
+      : {
+          ...payload,
+          ...utms,
+          submittedAt: new Date().toISOString(),
+        };
 
     // Standard JSON endpoint (Formspree, Brevo proxy, Zapier/Make webhook, Vercel API, etc.)
     const res = await fetch(endpoint, {
@@ -133,11 +163,7 @@ export async function submitLead(
         'Content-Type': 'application/json',
         Accept: 'application/json',
       },
-      body: JSON.stringify({
-        ...payload,
-        ...utms,
-        submittedAt: new Date().toISOString(),
-      }),
+      body: JSON.stringify(requestBody),
     });
 
     if (!res.ok) {
@@ -148,7 +174,7 @@ export async function submitLead(
       };
     }
 
-    void syncToCrm(kind, payload, utms);
+    await syncToCrm(kind, payload, utms);
     return { ok: true, mode: 'endpoint' };
   } catch {
     return {

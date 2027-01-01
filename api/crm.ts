@@ -34,8 +34,34 @@ interface HubSpotSearchResponse {
   results?: Array<{ id?: string }>;
 }
 
+interface HubSpotErrorBody {
+  message?: string;
+}
+
 const HUBSPOT_API = 'https://api.hubapi.com';
 const EMAIL_RE = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+
+async function readHubSpotError(res: Response): Promise<{ status: number; message: string }> {
+  let message = res.statusText || 'HubSpot API error';
+  try {
+    const text = await res.text();
+    if (text) {
+      try {
+        const data = JSON.parse(text) as HubSpotErrorBody;
+        if (typeof data?.message === 'string' && data.message.trim()) {
+          message = data.message.trim();
+        } else {
+          message = text.slice(0, 300);
+        }
+      } catch {
+        message = text.slice(0, 300);
+      }
+    }
+  } catch {
+    // Fall back to statusText.
+  }
+  return { status: res.status, message };
+}
 
 function parseBody(raw: unknown): CrmBody | null {
   if (!raw) return null;
@@ -110,7 +136,7 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
     return;
   }
 
-  const token = process.env.HUBSPOT_ACCESS_TOKEN?.trim();
+  const token = process.env.HUBSPOT_ACCESS_TOKEN?.trim().replace(/^Bearer\s+/i, '').trim();
   if (!token) {
     res.status(200).json({ ok: true, skipped: true });
     return;
@@ -150,11 +176,21 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
   let contactId: string | undefined;
 
   try {
-    const createRes = await fetch(`${HUBSPOT_API}/crm/v3/objects/contacts`, {
+    let createRes = await fetch(`${HUBSPOT_API}/crm/v3/objects/contacts`, {
       method: 'POST',
       headers,
       body: JSON.stringify({ properties: createProps }),
     });
+
+    if (createRes.status === 400) {
+      const firstErr = await readHubSpotError(createRes);
+      console.error('[api/crm] create contact 400, retrying with minimal properties:', firstErr);
+      createRes = await fetch(`${HUBSPOT_API}/crm/v3/objects/contacts`, {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({ properties: { email, ...profileProps } }),
+      });
+    }
 
     if (createRes.ok) {
       const created = (await createRes.json()) as HubSpotContactResponse;
@@ -174,7 +210,14 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
       });
 
       if (!searchRes.ok) {
-        res.status(502).json({ ok: false, error: 'Failed to look up existing HubSpot contact' });
+        const err = await readHubSpotError(searchRes);
+        console.error('[api/crm] search contact failed:', err);
+        res.status(502).json({
+          ok: false,
+          error: 'Failed to look up existing HubSpot contact',
+          hubspotStatus: err.status,
+          hubspotMessage: err.message,
+        });
         return;
       }
 
@@ -189,15 +232,30 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
         });
 
         if (!updateRes.ok) {
-          res.status(502).json({ ok: false, error: 'Failed to update existing HubSpot contact' });
+          const err = await readHubSpotError(updateRes);
+          console.error('[api/crm] update contact failed:', err);
+          res.status(502).json({
+            ok: false,
+            error: 'Failed to update existing HubSpot contact',
+            hubspotStatus: err.status,
+            hubspotMessage: err.message,
+          });
           return;
         }
       }
     } else {
-      res.status(502).json({ ok: false, error: 'Failed to create HubSpot contact' });
+      const err = await readHubSpotError(createRes);
+      console.error('[api/crm] create contact failed:', err);
+      res.status(502).json({
+        ok: false,
+        error: 'Failed to create HubSpot contact',
+        hubspotStatus: err.status,
+        hubspotMessage: err.message,
+      });
       return;
     }
-  } catch {
+  } catch (err) {
+    console.error('[api/crm] HubSpot request threw:', err instanceof Error ? err.message : err);
     res.status(502).json({ ok: false, error: 'HubSpot request failed' });
     return;
   }
@@ -227,8 +285,13 @@ export default async function handler(req: ApiRequest, res: ApiResponse): Promis
           ],
         }),
       });
+      if (!noteRes.ok) {
+        const err = await readHubSpotError(noteRes);
+        console.error('[api/crm] create note failed:', err);
+      }
       noteAdded = noteRes.ok;
-    } catch {
+    } catch (err) {
+      console.error('[api/crm] create note threw:', err instanceof Error ? err.message : err);
       noteAdded = false;
     }
   }
