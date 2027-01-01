@@ -1309,6 +1309,33 @@ img { max-width: 100%; display: block; }
   font-size: 0.86rem;
   color: var(--color-text-muted);
 }
+.res-workshop-upsell {
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 1rem;
+  border-radius: var(--r-md);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+.res-workshop-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+.res-workshop-copy,
+.res-workshop-confirmed {
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  line-height: 1.5;
+  margin: 0;
+}
+.res-workshop-confirmed strong { color: var(--color-text); }
 
 /* Sections */
 .ws-section {

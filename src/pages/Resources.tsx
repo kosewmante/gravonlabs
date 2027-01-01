@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import {
   ArrowRight,
   BookOpen,
+  CalendarPlus,
   CheckCircle2,
   Download,
   ExternalLink,
@@ -11,6 +12,20 @@ import {
   Youtube,
 } from 'lucide-react';
 import { SITE_LINKS, submitLead } from '../lib/leads';
+
+const GOOGLE_CALENDAR_URL =
+  'https://calendar.google.com/calendar/render?action=TEMPLATE' +
+  '&text=' +
+  encodeURIComponent('AI Automation for Beginners — Free Live Workshop (GravonLabs)') +
+  '&dates=20270221T160000Z/20270221T180000Z' +
+  '&details=' +
+  encodeURIComponent(
+    'Join GravonLabs for a free 2-hour live workshop on AI Automation for Beginners.\n\n' +
+      'Joining link (Google Meet): https://meet.google.com/uwg-rrtt-bci\n' +
+      'Details: https://gravonlabs.com/workshop'
+  ) +
+  '&location=' +
+  encodeURIComponent('https://meet.google.com/uwg-rrtt-bci');
 
 interface ResourceGuide {
   slug: string;
@@ -52,6 +67,10 @@ export const Resources = () => {
   const [submitting, setSubmitting] = useState(false);
   const [unlocked, setUnlocked] = useState(false);
 
+  const [wsSubmitting, setWsSubmitting] = useState(false);
+  const [wsJoined, setWsJoined] = useState(false);
+  const [wsError, setWsError] = useState('');
+
   const [waitlistEmail, setWaitlistEmail] = useState('');
   const [waitlistDone, setWaitlistDone] = useState(false);
   const [waitlistError, setWaitlistError] = useState('');
@@ -92,6 +111,22 @@ export const Resources = () => {
     }
 
     setUnlocked(true);
+  };
+
+  const handleOneClickWorkshop = async () => {
+    setWsError('');
+    setWsSubmitting(true);
+    const res = await submitLead('workshop', {
+      name: name.trim(),
+      email: email.trim(),
+      sourceTag: `workshop:ai-automation-beginners-feb-2027:from-${activeGuide.slug}`,
+    });
+    setWsSubmitting(false);
+    if (!res.ok) {
+      setWsError(res.error || 'Could not reserve your seat right now. Try the workshop page.');
+      return;
+    }
+    setWsJoined(true);
   };
 
   const handleWaitlist = async (e: React.FormEvent) => {
@@ -162,10 +197,61 @@ export const Resources = () => {
                     <Download size={18} />
                     Download PDF Guide
                   </a>
-                  <Link to="/workshop" className="link-arrow" style={{ marginTop: '0.5rem' }}>
-                    Want live hands-on help? Join our free workshop
-                    <ArrowRight size={15} />
-                  </Link>
+
+                  <div className="res-workshop-upsell">
+                    <div className="res-workshop-badge">
+                      <span className="ws-dot" aria-hidden="true" />
+                      Free Live Workshop · Sun 21 Feb, 4pm UK
+                    </div>
+                    {wsJoined ? (
+                      <>
+                        <p className="res-workshop-confirmed">
+                          You&rsquo;re registered for <strong>AI Automation for Beginners</strong>!
+                          Save the date below:
+                        </p>
+                        <div className="ws-cal-actions">
+                          <a
+                            href={GOOGLE_CALENDAR_URL}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="btn btn--primary"
+                          >
+                            <CalendarPlus size={16} />
+                            Google Calendar
+                          </a>
+                          <a
+                            href="/workshop-feb-2027.ics"
+                            download="gravonlabs-ai-automation-workshop-feb-2027.ics"
+                            className="btn btn--secondary"
+                          >
+                            <Download size={16} />
+                            Apple / Outlook (.ics)
+                          </a>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <p className="res-workshop-copy">
+                          Want to build your first AI automation live with us? Reserve your free
+                          seat in one click using <strong>{email.trim()}</strong>.
+                        </p>
+                        <button
+                          type="button"
+                          className="btn btn--secondary btn--block"
+                          onClick={handleOneClickWorkshop}
+                          disabled={wsSubmitting}
+                        >
+                          {wsSubmitting ? 'Reserving your seat...' : 'Also reserve my free workshop seat'}
+                          <ArrowRight size={16} />
+                        </button>
+                        {wsError && <p className="ws-fine is-error">{wsError}</p>}
+                        <Link to="/workshop" className="link-arrow" style={{ fontSize: '0.86rem' }}>
+                          View full workshop details
+                          <ArrowRight size={14} />
+                        </Link>
+                      </>
+                    )}
+                  </div>
                 </div>
               ) : (
                 <>
