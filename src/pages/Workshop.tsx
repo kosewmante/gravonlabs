@@ -18,11 +18,11 @@ const GOOGLE_CALENDAR_URL =
       '- Finding repetitive tasks worth automating\n' +
       '- Live build of your first automation using Claude and Antigravity\n' +
       '- Q&A + your step-by-step PDF guide\n\n' +
-      'Joining link: Sent by email from info@gravonlabs.com ahead of the session.\n' +
+      'Joining link (Google Meet): https://meet.google.com/uwg-rrtt-bci\n' +
       'Details: https://gravonlabs.com/workshop'
   ) +
   '&location=' +
-  encodeURIComponent('Online (joining link sent by email)');
+  encodeURIComponent('https://meet.google.com/uwg-rrtt-bci');
 
 const ICS_CALENDAR_PATH = '/workshop-feb-2027.ics';
 
